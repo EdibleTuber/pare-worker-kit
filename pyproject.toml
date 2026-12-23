@@ -8,6 +8,8 @@ version = "0.3.0"
 description = "The server half of a PARE worker: risk-tier metadata and transport serving."
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 # ONE dependency, deliberately. This package exists so that a worker on a
 # Raspberry Pi does not install agent_core to obtain a constant -- which
 # would drag in trafilatura, markitdown[pdf,docx,pptx,xlsx], rich and

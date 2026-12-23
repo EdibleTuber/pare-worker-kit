@@ -117,3 +117,7 @@ disables it whenever no settings are passed, which is what FastMCP does.
 - `PARE/docs/superpowers/specs/2026-09-05-networked-workers-design.md` — the
   design this implements, including the trust-boundary decision and what
   would invalidate it.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
