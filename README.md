@@ -1,7 +1,8 @@
 # pare-worker-kit
 
 The server half of a PARE worker: the wire constants a worker and the daemon
-must agree on, contained artifact paths, and `run_worker`.
+must agree on, `open_artifact` for writing files to a worker's artifact drive,
+and `run_worker`.
 
 Depends on `mcp` alone, so a worker on a Raspberry Pi stays small. For the
 current public surface, `python -c "import pare_worker_kit as k;
@@ -58,6 +59,7 @@ can only make itself more restricted.
 | `AGENT_WORKER_TRANSPORT` | `stdio`, `http` | `stdio` |
 | `AGENT_WORKER_HOST` | address, or an interface name like `tailscale0` | `127.0.0.1` |
 | `AGENT_WORKER_PORT` | 1–65535 | none — required for `http` |
+| `AGENT_WORKER_REQUEST_LOG` | path to the `http` request log | `$XDG_STATE_HOME/pare-worker/requests.log`, or under `~/.local/state` if that is unset |
 
 ```ini
 # /etc/systemd/system/pare-frida-mcp.service
@@ -75,6 +77,18 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 ```
+
+## The request log
+
+Over stdio the daemon's own audit log already sees every call. Over `http`,
+anything that can reach the port can call a tool without the daemon knowing, so
+`run_worker` keeps its own log: timestamp, peer address, tool name and a salted
+hash of the arguments, never the arguments themselves. The hash is for
+correlation, not secrecy: its salt is in the same file.
+
+A log that cannot be written never fails a request. At launch the problem is
+reported on stderr, so under a hardened systemd unit check that the path is
+writable.
 
 ## What it refuses, and why
 
